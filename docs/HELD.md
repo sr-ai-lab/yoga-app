@@ -6,10 +6,11 @@
 採用する場合は `data/overrides.json` に動画IDで分類(intensity / type / tags)を書くか、`approve: true`(自動分類のまま承認)を追加します。
 推薦しない場合は `exclude: true` を追加すると、このリストから消えます。
 
-保留: 255件
+保留: 256件
 
 | 動画 | チャンネル | 分 | 保留の理由 | 自動分類の案 |
 |---|---|---:|---|---|
+| [【10分】お腹スッキリ腸活ヨガ｜便秘・ぽっこりお腹を改善して胃腸を整える #788](https://www.youtube.com/watch?v=PRNjgqCwvF4) `PRNjgqCwvF4` | b-flow | 11 | 強度を判断できる語がない | 強度? / main / 体幹・デトックス |
 | [【10分で変わる！】姿勢がみるみる良くなるヨガ｜猫背・巻き肩・肩こり改善 #785](https://www.youtube.com/watch?v=XH-OG-eazKU) `XH-OG-eazKU` | b-flow | 11 | 強度を判断できる語がない | 強度? / main / 肩・背中 |
 | [【朝13分】ゆったり動いて心地よく巡る｜1日を気持ちよく始めるヨガ #781](https://www.youtube.com/watch?v=FKi6KNEb6jU) `FKi6KNEb6jU` | b-flow | 14 | 強度を示す語が矛盾している | 強度? / main / 朝 |
 | [【BEGIN】体が軽くなる4週間プログラム｜2026年新年カレンダーヨガ #758](https://www.youtube.com/watch?v=5Karb8vHHwY) `5Karb8vHHwY` | b-flow | 4 | プログラム紹介の可能性(運動動画か判断できない); 強度を判断できる語がない; 部位・目的のタグを判断できない | 強度? / main / - |
