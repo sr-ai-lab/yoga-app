@@ -75,6 +75,32 @@ YouTube Data API ─→ data/catalog.json   収集した全動画の台帳(自�
 - 最終更新から14日を超えると「Check data freshness」ステップも失敗します
 - **Shorts一覧(YouTube非公式の仕様)が以前は取得できていたのに取得できなくなった**場合は、そのチャンネルの更新を止めて警告します。確認のうえ、本当にShortsが無くなったなら `scripts/config.json` の該当チャンネルに `"ignore_shorts_playlist": true` を追加してください
 
+### 障害が起きたときの復旧手順
+Video data update は `update`(データ取得・コミット・push)と `deploy / deploy`(公開)の2つのジョブで動きます。**どちらが赤になったか**で対応が変わります。まず実行画面で失敗したジョブとステップを確認してください。
+
+**どの場合でも共通**
+- 失敗している間も、公開中のアプリは前回公開した状態のまま動き続けます(壊れたデータは公開されません)
+- **「Re-run all jobs」は使わない**。成功済みの `update` ジョブまでやり直すことになり、push済みのデータと二重になります
+- `catalog.json` の衝突を**手で解決してpushしない**。台帳は自動処理専用です。もう一度自動実行すれば正しく作り直されます
+- 次回の定期実行(毎週月曜)で自動的に回復する場合がほとんどです。急がなければ待つだけでも構いません(14日以内なら規約上の鮮度にも問題ありません)
+
+**A. `update` は成功し、`deploy / deploy` だけ失敗した**(例: `deploy-pages` の「No artifacts named "github-pages" were found」「Fetching artifact metadata failed」)
+- データはすでに main にpush済みです。公開だけが済んでいません
+- GitHub側の一時的な障害であることが多いので、時間をおいて次のどちらかを実行します
+  1. 失敗した実行の画面で **「Re-run failed jobs」**(`deploy` だけが再実行されます)
+  2. または Actions → **Deploy to GitHub Pages → Run workflow**(main の最新を公開します)
+- 何度も失敗する場合は githubstatus.com で Actions / Pages の障害情報を確認してください
+
+**B. `update` の「Commit changes」で失敗した**(例: 「データファイルが衝突しました」「CONFLICT (content): Merge conflict in data/catalog.json」)
+- 実行中に main が更新されて衝突したため、何もpushせずに止まっています(データは変わっていません)
+- Actions → **Video data update → Run workflow** でもう一度実行します(main の最新から取得し直します)
+
+**C. 「Sync videos from YouTube」「Validate data」「Check data freshness」などで失敗した**
+- 上の「更新に失敗したとき」を参照し、ログの原因を確認します。データは変更されていません
+
+**ローカルで作業する前に**
+- 自動更新のコミットが毎週 main に入るため、必ず先に `git pull --ff-only` で最新にしてください。古いままで `--rebuild` して push すると衝突の原因になります
+
 ## YouTube API規約への対応(保存データの更新・削除)
 
 APIキーだけで取得した公開データは、規約上「Non-Authorized Data」です。規約(YouTube API Services Developer Policies III.E.4)では、保存は限定的な量にとどめ、**保存から30日を超えたら削除または再取得**が必要です。

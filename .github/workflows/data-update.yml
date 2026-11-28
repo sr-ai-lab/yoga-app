@@ -35,7 +35,12 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
+      # 起動時のコミット(GITHUB_SHA)ではなく、ブランチの最新を取得する。
+      # 再実行(Re-run)は起動時の古いコミットから始まるため、その間に別の実行がデータをpushしていると
+      # 同じ行を書き換えた catalog.json が衝突する(2026-11-23 の障害)。最新から始めればこれが起きない
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
@@ -77,7 +82,13 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: update video data"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
+            # 実行中に誰かがpushしていたら、その上に載せ直す。catalog.json などが衝突した場合は
+            # 自動で解決しようとせず(台帳を壊さないため)、取り消して何もpushせずに失敗する
+            if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              echo "::error::実行中に ${GITHUB_REF_NAME} が更新され、データファイルが衝突しました。何もpushしていません(公開中のデータは変わりません)。docs/UPDATE.md の「障害が起きたときの復旧手順」に従い、ワークフローをもう一度実行してください。衝突を手で解決してpushしないでください。"
+              exit 1
+            fi
             git push origin "HEAD:${GITHUB_REF_NAME}"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
