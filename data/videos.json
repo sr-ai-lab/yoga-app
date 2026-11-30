@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-16",
+  "updated": "2026-11-30",
   "videos": [
+    {
+      "id": "JiDWpOxcvN4",
+      "title": "【寝たままヨガ】睡眠の質を高める｜自律神経を整え、深い眠りへ｜Chiori",
+      "channel": "b-flow-studio",
+      "duration_min": 24,
+      "intensity": 1,
+      "type": "main",
+      "tags": ["寝る前", "自律神経"]
+    },
     {
       "id": "vJsw3tapk2k",
       "title": "【寝たまま10分】骨盤を整えるストレッチ｜1日の疲れを癒して安眠へ #787",
