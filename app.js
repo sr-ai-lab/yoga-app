@@ -690,6 +690,9 @@ function initUi() {
 
     const { videos, roles } = result;
     const single = result.kind === "single";
+    // 再生を開始した動画を、実施後アンケートの候補にする(feedback.js)
+    const started = (from, to) => () =>
+      window.YogaFeedback?.started(videos.slice(from, to).map((v, k) => ({ id: v.id, role: roles[from + k] })));
 
     videos.forEach((video, i) => {
       const img = el("img", { alt: "", loading: "lazy", src: thumbUrl(video.id) });
@@ -699,7 +702,7 @@ function initUi() {
       const main = el(
         single ? "a" : "button",
         single
-          ? { class: "row-main", href: watchUrl(video.id), target: "_blank", rel: "noopener" }
+          ? { class: "row-main", href: watchUrl(video.id), target: "_blank", rel: "noopener", onclick: started(i, i + 1) }
           : {
               class: "row-main",
               type: "button",
@@ -732,7 +735,7 @@ function initUi() {
         main,
         // 個別リンク: その動画だけをYouTubeで開く(まとめて再生が動かない環境でのフォールバックも兼ねる)
         !single &&
-          el("a", { class: "row-open", href: watchUrl(video.id), target: "_blank", rel: "noopener", "aria-label": `${video.title} だけをYouTubeで開く` }, iconNode("external"))
+          el("a", { class: "row-open", href: watchUrl(video.id), target: "_blank", rel: "noopener", "aria-label": `${video.title} だけをYouTubeで開く`, onclick: started(i, i + 1) }, iconNode("external"))
       );
       resultList.append(row);
       if (!animate || prefersReducedMotion) row.classList.add("in");
@@ -741,6 +744,7 @@ function initUi() {
 
     const rest = videos.slice(view.start);
     playButton.href = playlistUrl(rest);
+    playButton.onclick = started(view.start);
     playButton.textContent =
       videos.length === 1 ? "YouTubeで再生" : view.start === 0 ? "YouTubeでまとめて再生" : rest.length === 1 ? "この1本をYouTubeで再生" : "ここからまとめて再生";
     resultHint.textContent =
@@ -771,6 +775,7 @@ async function init() {
   }
 
   initUi();
+  window.YogaFeedback?.init(state.videos);
 }
 
 init();

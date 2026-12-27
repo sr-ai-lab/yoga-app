@@ -230,6 +230,52 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .list.single .row-open { display: none; }
 .meta { margin-top: 6px; font-size: 0.76rem; color: var(--ink-3); }
 
+/* ---------- 実施後アンケート(feedback.js) ---------- */
+
+.fb-banner:not(:empty) { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 10px; }
+.fb-finish {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 16px;
+  border: 1px solid var(--accent); border-radius: 999px; background: var(--surface);
+  color: var(--accent); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.06em; text-decoration: none;
+}
+.fb-link { min-height: 44px; padding: 0 8px; border: none; background: none; font-size: 0.8rem; color: var(--ink-2); text-decoration: underline; }
+.fb-button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.82rem; font-weight: 600; }
+
+.fb-dialog {
+  width: 100%; max-width: 480px; height: 100%; max-height: 100%; margin: 0 auto; padding: 0;
+  border: none; background: var(--bg2); color: var(--ink);
+}
+.fb-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+.fb-body { display: flex; flex-direction: column; gap: 14px; padding: calc(10px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); }
+.fb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fb-head h2 { font-size: 1rem; letter-spacing: 0.04em; }
+.fb-note { font-size: 0.76rem; line-height: 1.7; color: var(--ink-2); }
+.fb-body > .cta { flex: none; }
+.fb-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.fb-title { font-size: 0.86rem; font-weight: 600; line-height: 1.5; }
+.fb-attrs { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 0; font-size: 0.78rem; }
+.fb-attrs dt { color: var(--ink-3); }
+.fb-attrs dd { margin: 0; }
+.fb-question { font-size: 0.82rem; font-weight: 600; }
+.fb-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb-choice { position: relative; cursor: pointer; }
+.fb-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.fb-choice span { display: flex; align-items: center; min-height: 44px; min-width: 52px; justify-content: center; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.82rem; }
+.fb-choice input:checked + span { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
+.fb-choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fb-fix { display: flex; flex-direction: column; gap: 10px; }
+.fb-fix fieldset { margin: 0; padding: 0; border: none; }
+.fb-fix legend { padding: 0 0 6px; font-size: 0.74rem; font-weight: 600; color: var(--ink-3); }
+.fb-memo { display: flex; flex-direction: column; gap: 6px; font-size: 0.74rem; font-weight: 600; color: var(--ink-3); }
+.fb-memo textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 1rem var(--sans); }
+.fb-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.8rem; cursor: pointer; }
+.fb-check input { flex: none; width: 20px; height: 20px; accent-color: var(--accent); }
+.fb-error { font-size: 0.78rem; font-weight: 600; color: #c0392b; }
+.fb-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.78rem; }
+.fb-row span { flex: 1; min-width: 0; }
+.fb-row button { flex: none; }
+.fb-dialog summary { min-height: 44px; display: flex; align-items: center; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+
 /* 320px幅などでは下部のボタンが2段になるため、その分の余白を足す */
 @media (max-width: 340px) {
   #result-screen { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }

@@ -86,7 +86,7 @@ test("公開用ファイル: アプリに必要なものだけが集まり、台
   try {
     await promisify(execFile)(process.execPath, [path.join(ROOT, "scripts/build-site.mjs"), dir]);
     const exists = (rel) => access(path.join(dir, rel)).then(() => true, () => false);
-    for (const f of ["index.html", "app.js", "style.css", "manifest.json", "data/videos.json", "data/modes.json", "icons/icon-192.png", "robots.txt"]) assert.ok(await exists(f), f);
+    for (const f of ["index.html", "app.js", "feedback.js", "style.css", "manifest.json", "data/videos.json", "data/modes.json", "icons/icon-192.png", "robots.txt"]) assert.ok(await exists(f), f);
     for (const f of ["data/catalog.json", "data/overrides.json", "data/classification-rules.json", "scripts", "docs", ".env"]) assert.ok(!(await exists(f)), `${f} が公開対象に含まれている`);
   } finally {
     await rm(dir, { recursive: true, force: true });

@@ -24,6 +24,8 @@
       <p class="when" id="when"></p>
     </header>
 
+    <div class="fb-banner" data-feedback-banner></div>
+
     <div class="hero" aria-live="polite">
       <p class="hero-cap">希望する時間</p>
       <p class="hero-num"><span id="hero-min">30</span><small>分</small></p>
@@ -41,6 +43,8 @@
       <span class="switch" aria-hidden="true"></span>
     </label>
 
+    <button id="feedback-settings-button" class="fb-link" type="button">アンケートの設定</button>
+
     <p class="legal">
       本アプリは非公式の個人プロジェクトです。紹介する動画の制作者・運営者とは関係ありません。動画に関する権利は各権利者に帰属し、本アプリはYouTube上の公開動画へのリンクを提供するものです。
     </p>
@@ -56,6 +60,8 @@
       <button id="back-button" class="back" type="button"><span class="ico" data-ico="back" aria-hidden="true"></span>条件を変える</button>
       <div id="kind-toggle" class="kind" role="radiogroup" aria-label="提案の形" hidden></div>
     </header>
+
+    <div class="fb-banner" data-feedback-banner></div>
 
     <div class="summary">
       <p class="eyebrow" id="result-eyebrow"></p>
@@ -86,6 +92,8 @@
   </section>
 
 </main>
+<dialog id="feedback-dialog" class="fb-dialog" aria-label="実施後アンケート"></dialog>
+<script src="feedback.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

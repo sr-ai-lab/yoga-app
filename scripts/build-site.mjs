@@ -15,6 +15,7 @@ const PUBLISH = [
   "index.html",
   "style.css",
   "app.js",
+  "feedback.js",
   "manifest.json",
   "robots.txt",
   ".nojekyll",

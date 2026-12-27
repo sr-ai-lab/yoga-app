@@ -139,6 +139,14 @@ APIキーだけで取得した公開データは、規約上「Non-Authorized Da
 2. `node scripts/catalog-sync.mjs --reclassify --diff-out=docs/RECLASSIFY_DIFF.md` … 変化する動画の**変更前後の一覧**を書き出す(何も書き換えない)
 3. 内容を確認して `node scripts/catalog-sync.mjs --reclassify --apply`(人の修正は上書きされない。推薦対象が大きく減る場合は `--allow-removals` が必要)
 
+## 実施後アンケートの提案(yoga-feedback)
+
+アプリのアンケートで「合っていなかった」などを選ぶと、GitHub Issue の下書きができます(仕組みは DESIGN.md §16)。
+- 準備(最初に一度): GitHub の Issues → Labels → New label で `yoga-feedback` を作る
+- 投稿: GitHub にログインした状態で、アプリの「GitHubの投稿画面を開く」→ 内容を確認 → Submit → アプリに戻って「投稿した」
+- Issue は公開されます。体調などの個人的な情報は書かないでください
+- 承認した提案をまとめて反映する仕組み(Phase 2)はまだありません。Issue は開いたままにしてください
+
 ## コマンド一覧
 
 | コマンド | 用途 | APIキー |
